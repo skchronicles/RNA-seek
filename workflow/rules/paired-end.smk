@@ -113,6 +113,7 @@ rule trim_pe:
     envmodules: config['bin'][pfamily]['tool_versions']['CUTADAPTVER']
     container: config['images']['cutadapt']
     shell: """
+    export PIGZ='-p 2'  # prevent pigz from using all cores
     cutadapt --pair-filter=any --nextseq-trim=2 --trim-n \
         -n 5 -O 5 -q {params.leadingquality},{params.trailingquality} \
         -m {params.minlen}:{params.minlen} \

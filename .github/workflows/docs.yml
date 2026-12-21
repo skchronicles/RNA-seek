@@ -1,17 +1,19 @@
 name: docs
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'docs/**'
+      - 'mkdocs.yml'
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/setup-python@v5
         with:
-          python-version: 3.9
+          python-version: 3.11
       - run: pip install --upgrade pip
       - run: pip install -r docs/requirements.txt
       - run: mkdocs gh-deploy --force

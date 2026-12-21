@@ -107,6 +107,7 @@ if config['options']['small_rna']:
         envmodules: config['bin'][pfamily]['tool_versions']['CUTADAPTVER']
         container: config['images']['cutadapt']
         shell: """
+        export PIGZ='-p 2'  # prevent pigz from using all cores
         cutadapt --nextseq-trim=2 --trim-n \
             -n 5 -O 5 -q {params.leadingquality},{params.trailingquality} \
             -m 16 -b file:{params.fastawithadaptersetd} -j {threads} \
@@ -139,6 +140,7 @@ else:
         envmodules: config['bin'][pfamily]['tool_versions']['CUTADAPTVER']
         container: config['images']['cutadapt']
         shell: """
+        export PIGZ='-p 2'  # prevent pigz from using all cores
         cutadapt --nextseq-trim=2 --trim-n \
             -n 5 -O 5 -q {params.leadingquality},{params.trailingquality} \
             -m {params.minlen} -b file:{params.fastawithadaptersetd} -j {threads} \
